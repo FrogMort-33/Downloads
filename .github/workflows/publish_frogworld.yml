@@ -1,0 +1,50 @@
+# publish_frogworld.yml - TURN A FROGWORLD ZIP INTO A DOWNLOAD RELEASE HERE  (2026-12-18, Enda: "a download in the
+#   new frogmort.com that gives me a download to run frogworld and let me choose which map to play on my pc")
+#
+# WHY THIS FILE: every frogmort.com download (Blocko.exe, Tanks-and-Turrets.exe, ...) is a RELEASE on this repo.
+#   FrogWorld's zip is built at GitHub by FrogWorld's own job (.github/workflows/build_windows_download.yml there).
+#   FrogWorld is private, so its job can't write here. Instead:
+#     1 Claude pushes the zip to a short-lived branch here called  frogworld-zip
+#     2 Claude presses this job's "Run workflow" (or you can, in Actions -> "Publish FrogWorld download")
+#     3 this job makes the release  FrogWorld-v<N>  with the zip on it, then deletes the frogworld-zip branch
+#   Picture: /mnt/project-files/frogworld-download/1_how_the_download_works.png
+#
+# THE LINK the site uses afterwards (games/frogworld.html), e.g. for FrogWorld_v911.zip:
+#   https://github.com/FrogMort-33/Downloads/releases/download/FrogWorld-v911/FrogWorld_v911.zip
+
+name: Publish FrogWorld download
+
+on:
+  workflow_dispatch:                       # the "Run workflow" button (or Claude, through the GitHub API)
+
+permissions:
+  contents: write                          # make the release, delete the frogworld-zip branch
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}        # the gh command reads its key from here
+    steps:
+      - name: 1 get the zip from the frogworld-zip branch
+        uses: actions/checkout@v4
+        with:
+          ref: frogworld-zip
+
+      - name: 2 make the release
+        run: |
+          # the one zip on the branch, e.g. FrogWorld_v911.zip
+          zip=$(ls FrogWorld_*.zip | head -n 1)
+          # its version, e.g. FrogWorld_v911.zip -> v911   (the tag becomes FrogWorld-v911)
+          version="${zip#FrogWorld_}"
+          version="${version%.zip}"
+          echo "zip: $zip   tag: FrogWorld-$version"
+          # --prerelease   FrogWorld is a work in progress (GitHub shows a "Pre-release" badge)
+          # --target main  the tag points at the site's main branch (a release needs a commit to hang on)
+          # release_notes.md is on the branch too: the 3 how-to-play steps
+          gh release create "FrogWorld-$version" "$zip" \
+             --repo "${{ github.repository }}" --target main --prerelease \
+             --title "FrogWorld (work in progress) $version" --notes-file release_notes.md
+
+      - name: 3 delete the frogworld-zip branch (the zip now lives on the release)
+        run: git push origin --delete frogworld-zip
