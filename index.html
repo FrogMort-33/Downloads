@@ -3,520 +3,177 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FrogMort – PC games</title>
-<meta name="description" content="Free PC games made by FrogMort. Download, read the player guides and see screenshots.">
+<title>FrogMort – games</title>
+<meta name="description" content="Games made by FrogMort: play Pond Party and Animals in your browser, or download the PC games for Windows.">
+<!-- DRAFT: keep search engines away from the test copy. Remove this line when the draft goes live. -->
+<meta name="robots" content="noindex">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='46' fill='%231d6b1d'/><circle cx='34' cy='42' r='13' fill='%23ff6a00'/><circle cx='66' cy='42' r='13' fill='%23ff6a00'/><rect x='31' y='36' width='6' height='12' rx='3' fill='%23000'/><rect x='63' y='36' width='6' height='12' rx='3' fill='%23000'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --night: #040805;
-    --leaf: #0d2a10;
-    --moss: #2e9a2f;
-    --lime: #9bdc3b;
-    --eye: #ff6a00;
-    --belly: #e9e4cf;
-    --ink: #d9e6d4;
-    --muted: #8fa58c;
-    --line: #1f3a22;
-    --font: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
-  }
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body {
-    margin: 0;
-    background: var(--night);
-    color: var(--ink);
-    font-family: var(--font);
-    font-size: 1.0625rem;
-    line-height: 1.6;
-  }
-  a { color: var(--lime); }
-  a:focus-visible, summary:focus-visible, .btn:focus-visible {
-    outline: 3px solid var(--eye);
-    outline-offset: 3px;
-  }
-
-  /* ---------- Hero ---------- */
-  .hero {
-    position: relative;
-    min-height: 100vh;
-    min-height: 100svh;
-    display: flex;
-    flex-direction: column;
-    background: var(--night) url("images/frog-hero.jpg") right center / cover no-repeat;
-  }
-  .hero::before {
-    content: "";
-    position: absolute; inset: 0;
-    background: linear-gradient(90deg, var(--night) 0%, rgba(4,8,5,.88) 28%, rgba(4,8,5,0) 62%);
-    pointer-events: none;
-  }
-  .hero > * { position: relative; }
-  .nav {
-    display: flex; justify-content: space-between; align-items: center;
-    padding: 1.5rem clamp(1.25rem, 5vw, 4rem);
-  }
-  .nav .mark { font-weight: 800; font-size: 1.25rem; letter-spacing: -.01em; color: var(--belly); text-decoration: none; }
-  .nav ul { display: flex; gap: 1.75rem; list-style: none; margin: 0; padding: 0; }
-  .nav ul a { color: var(--ink); text-decoration: none; font-weight: 600; }
-  .nav ul a:hover { color: var(--eye); }
-  .hero-copy {
-    margin: auto 0;
-    padding: 2rem clamp(1.25rem, 5vw, 4rem) 5rem;
-    max-width: 44rem;
-  }
-  .hero h1 {
-    margin: 0;
-    font-size: clamp(4.25rem, 8.5vw, 8rem);
-    line-height: .86;
-    font-weight: 800;
-    letter-spacing: -.045em;
-    color: var(--belly);
-    font-variation-settings: "opsz" 96;
-  }
-  .hero h1 span { color: var(--moss); }
-  .hero p.lede {
-    margin: 1.5rem 0 2rem;
-    font-size: 1.3rem;
-    max-width: 28rem;
-    color: var(--ink);
-  }
-  .btn {
-    display: inline-block;
-    padding: .85rem 1.6rem;
-    border-radius: 999px;
-    background: var(--eye);
-    color: #1a0a00;
-    font-weight: 800;
-    text-decoration: none;
-    transition: background .15s;
-  }
-  .btn:hover { background: #ff8a33; }
-  .btn.quiet {
-    background: transparent;
-    color: var(--ink);
-    border: 2px solid var(--line);
-  }
-  .btn.quiet:hover { border-color: var(--moss); background: transparent; }
-  .btn.soon { cursor: default; color: var(--muted); }
-  .btn.soon:hover { border-color: var(--line); }
-
-  /* ---------- Layout ---------- */
-  main { background: linear-gradient(180deg, var(--night), var(--leaf) 140%); }
-  section { padding: clamp(3.5rem, 8vw, 6.5rem) clamp(1.25rem, 5vw, 4rem); }
-  .wrap { max-width: 68rem; margin: 0 auto; }
-  h2 {
-    font-size: clamp(2rem, 5vw, 3.25rem);
-    line-height: 1.05;
-    letter-spacing: -.03em;
-    margin: 0 0 .5rem;
-    color: var(--belly);
-  }
-  .sub { color: var(--muted); max-width: 36rem; margin: 0 0 3rem; }
-
-  /* ---------- Games ---------- */
-  .game { border-top: 1px solid var(--line); padding: 3rem 0; }
-  .game:first-of-type { border-top: 0; padding-top: 0; }
-  .game-head { display: flex; flex-wrap: wrap; gap: 1.5rem; justify-content: space-between; align-items: flex-end; }
-  .game h3 { margin: 0; font-size: clamp(1.75rem, 4vw, 2.5rem); letter-spacing: -.025em; color: var(--belly); }
-  .game .tag { color: var(--lime); font-weight: 600; margin: .25rem 0 0; }
-  .game p.blurb { max-width: 40rem; margin: 1rem 0 1.5rem; }
-  .actions { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; }
-  .note { font-size: .9rem; color: var(--muted); margin: .75rem 0 0; max-width: 36rem; }
-
-  .shots {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
-    gap: 1rem;
-    margin: 2rem 0;
-  }
-  .shot {
-    aspect-ratio: 16 / 9;
-    border-radius: 14px;
-    border: 1px dashed var(--line);
-    background: #07130a;
-    display: grid; place-items: center;
-    color: var(--muted);
-    font-size: .95rem;
-    overflow: hidden;
-  }
-  .shot:has(img) { border-style: solid; }
-  .shot img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .shot.fit img { object-fit: contain; }  /* diagrams: show whole picture, no crop */
-  figure.titled { margin: 0; display: grid; gap: .6rem; }
-  figure.titled figcaption { font-weight: 600; color: var(--belly); }
-
-  details.guide {
-    border: 1px solid var(--line);
-    border-radius: 14px;
-    background: rgba(7,19,10,.7);
-  }
-  details.guide summary {
-    cursor: pointer;
-    padding: 1rem 1.25rem;
-    font-weight: 700;
-    color: var(--belly);
-    list-style: none;
-    display: flex; justify-content: space-between; gap: 1rem;
-  }
-  details.guide summary::-webkit-details-marker { display: none; }
-  details.guide summary::after { content: "+"; color: var(--eye); font-size: 1.4rem; line-height: 1; }
-  details.guide[open] summary::after { content: "\2212"; }
-  .guide-body { padding: 0 1.25rem 1.25rem; max-width: 42rem; }
-  .guide-body h4 { margin: 1.5rem 0 .4rem; color: var(--lime); }
-  .guide-body ul { padding-left: 1.2rem; margin: .5rem 0; }
-  kbd {
-    font-family: inherit; font-weight: 600; font-size: .9em;
-    background: #10261a; border: 1px solid var(--line); border-bottom-width: 2px;
-    border-radius: 6px; padding: .05em .45em;
-  }
-
-  /* ---------- About ---------- */
-  .about { background: #030603; border-top: 1px solid var(--line); }
-  .about .wrap { display: grid; gap: 2.5rem; grid-template-columns: 1fr; align-items: center; }
-  .about img { width: 100%; max-width: 22rem; border-radius: 50% 50% 46% 54% / 55% 45% 55% 45%; aspect-ratio: 1; object-fit: cover; object-position: 62% 50%; }
-  @media (min-width: 760px) { .about .wrap { grid-template-columns: 22rem 1fr; } }
-
-  footer { padding: 2rem clamp(1.25rem, 5vw, 4rem); color: var(--muted); font-size: .9rem; border-top: 1px solid var(--line); background: #030603; }
-
-  /* ---------- Small screens ---------- */
-  @media (max-width: 720px) {
-    .hero { background-position: 68% top; background-size: auto 62%; }
-    .hero::before { background: linear-gradient(180deg, rgba(4,8,5,0) 25%, var(--night) 62%); }
-    .hero-copy { margin-top: 38vh; padding-bottom: 3rem; }
-    .nav ul { gap: 1rem; font-size: .95rem; }
-  }
-  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn { transition: none; } }
-
-  /* ---------- Game icons: a list down the right-hand side, each one jumps to its card ---------- */
-  .game-list {
-    position: fixed; z-index: 10;
-    top: 5.25rem;                                        /* just under the Games / Tutorials / About links ... */
-    right: clamp(1.25rem, 5vw, 4rem);                    /* ... lined up with their right-hand edge */
-    background: rgba(7,19,10,.82);
-    border: 1px solid var(--line); border-radius: 14px;
-    padding: .6rem;
-  }
-  .game-list ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .35rem; }
-  .game-list a {
-    display: flex; align-items: center; gap: .7rem;
-    padding: .35rem .6rem .35rem .35rem; border-radius: 10px;
-    color: var(--ink); text-decoration: none; font-weight: 600; font-size: .95rem; line-height: 1.2;
-  }
-  .game-list a:hover { background: rgba(46,154,47,.18); color: var(--belly); }
-  .game-list img { width: 44px; height: 44px; border-radius: 9px; flex: none; }
-  /* medium screens: icons only (the name is still read out by screen readers) */
-  @media (max-width: 1599px) {
-    .game-list a { padding: .3rem; }
-    .game-list .name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-  }
-  /* small screens: no room beside the text, so no list */
-  @media (max-width: 1279px) { .game-list { display: none; } }
-</style>
+<!-- One shared stylesheet for every page (see css/site.css for what each part does) -->
+<link rel="stylesheet" href="css/site.css">
 </head>
 <body>
+<!-- =====================================================================
+     HOME PAGE
+     The classic FrogMort header (big frog, "Frog Mort"), then the games
+     grouped on SHELVES by how you play them:
+       1. Play online now   (server games, nothing to install)
+       2. PC games          (free Windows downloads)
+       3. In the workshop   (work in progress)
+       4. Learn             (the Wireframe 3D course)
+     Every card opens that game's own page in the games/ folder.
+     ===================================================================== -->
 
 <header class="hero">
   <nav class="nav" aria-label="Main">
-    <a class="mark" href="#top">FrogMort</a>
+    <a class="mark" href="index.html">FrogMort</a>
     <ul>
-      <li><a href="#games">Games</a></li>
-      <li><a href="#tutorials">Tutorials</a></li>
+      <li><a href="#online">Play online</a></li>
+      <li><a href="#pc">PC games</a></li>
+      <li><a href="#soon">Coming soon</a></li>
+      <li><a href="#learn">Tutorials</a></li>
       <li><a href="#about">About</a></li>
     </ul>
   </nav>
   <div class="hero-copy" id="top">
     <h1>Frog<span>Mort</span></h1>
-    <p class="lede">PC games made by Lazerian.</p>
-    <a class="btn" href="#games">See the games</a>
+    <p class="lede">Games made by Lazerian. Play two of them right now in your browser, or download the rest for Windows.</p>
+    <div class="actions">
+      <a class="btn" href="https://party.frogmort.com/">Start a Pond Party</a>
+      <a class="btn quiet" href="https://animals.frogmort.com/">Visit the animals</a>
+    </div>
   </div>
 </header>
 
+<!-- Game icons down the right-hand side (big screens only), each opens that game's page -->
 <nav class="game-list" aria-label="Jump to a game">
   <ul>
-    <li><a href="#adventure-park" title="Adventure Park"><img src="images/icon-adventure-park.png" alt=""><span class="name">Adventure Park</span></a></li>
-    <li><a href="#wireframe-warfare" title="Wireframe Warfare"><img src="images/icon-wireframe-warfare.png" alt=""><span class="name">Wireframe Warfare</span></a></li>
-    <li><a href="#red-car" title="Red Car"><img src="images/icon-red-car.png" alt=""><span class="name">Red Car</span></a></li>
-    <li><a href="#blocko" title="Blocko"><img src="images/icon-blocko.png" alt=""><span class="name">Blocko</span></a></li>
-    <li><a href="#mech-madness" title="Mech Madness"><img src="images/icon-mech-madness.png" alt=""><span class="name">Mech Madness</span></a></li>
-    <li><a href="#tanks-and-turrets" title="Tanks &amp; Turrets"><img src="images/icon-tanks-and-turrets.png" alt=""><span class="name">Tanks &amp; Turrets</span></a></li>
-    <li><a href="#frogworld" title="FrogWorld"><img src="images/icon-frogworld.png" alt=""><span class="name">FrogWorld</span></a></li>
+    <li><a href="games/pond-party.html" title="Pond Party"><img src="images/icon-pond-party.png" alt=""><span class="name">Pond Party</span></a></li>
+    <li><a href="games/animals.html" title="Animals"><img src="images/icon-animals.png" alt=""><span class="name">Animals</span></a></li>
+    <li><a href="games/adventure-park.html" title="Adventure Park"><img src="images/icon-adventure-park.png" alt=""><span class="name">Adventure Park</span></a></li>
+    <li><a href="games/wireframe-warfare.html" title="Wireframe Warfare"><img src="images/icon-wireframe-warfare.png" alt=""><span class="name">Wireframe Warfare</span></a></li>
+    <li><a href="games/red-car.html" title="Red Car"><img src="images/icon-red-car.png" alt=""><span class="name">Red Car</span></a></li>
+    <li><a href="games/blocko.html" title="Blocko"><img src="images/icon-blocko.png" alt=""><span class="name">Blocko</span></a></li>
+    <li><a href="games/tanks-and-turrets.html" title="Tanks &amp; Turrets"><img src="images/icon-tanks-and-turrets.png" alt=""><span class="name">Tanks &amp; Turrets</span></a></li>
+    <li><a href="games/frogworld.html" title="FrogWorld"><img src="images/icon-frogworld.png" alt=""><span class="name">FrogWorld</span></a></li>
+    <li><a href="games/mech-madness.html" title="Mech Madness"><img src="images/icon-mech-madness.png" alt=""><span class="name">Mech Madness</span></a></li>
   </ul>
 </nav>
 
 <main>
-  <section id="games">
+  <!-- ===================== SHELF 1: PLAY ONLINE ===================== -->
+  <section class="shelf" id="online">
     <div class="wrap">
-      <h2>Games</h2>
-      <p class="sub">Each game is a free Windows download from GitHub, with a player guide and screenshots below.</p>
-
-      <!-- ===================== GAME 1 ===================== -->
-      <article class="game" id="adventure-park">
-        <div class="game-head">
-          <div>
-            <h3>Adventure Park</h3>
-            <p class="tag">Lead the pack through a park full of animals</p>
-          </div>
-          <div class="actions">
-            <a class="btn" href="https://github.com/FrogMort-33/Downloads/releases/tag/Adventure-Park-v261016">Download for Windows</a>
-          </div>
-        </div>
-
-        <p class="blurb">You're a German Shepherd waking up in a park. Find and wake your four dog friends, meet the monkeys, pigs, sheep and snakes, and win bling to wear. Then take on adventures: lost babies, hungry friends, sleepy little ones, and the nasty bugs that live in the swamp.</p>
-        <p class="note">Windows may warn you about an unknown publisher, because the app isn't code-signed. Choose "More info", then "Run anyway" if you trust the download.</p>
-
-        <div class="shots">
-          <div class="shot"><img src="images/adventure-park-1.jpg" alt="Adventure Park title screen with two dogs, a pond and ducks, asking for your name" loading="lazy"></div>
-          <div class="shot"><img src="images/adventure-park-2.jpg" alt="A German Shepherd leading a pack of dogs through a flower meadow, scattering butterflies" loading="lazy"></div>
-          <div class="shot"><img src="images/adventure-park-3.jpg" alt="The Help a Friend quest: dogs gather around a monkey called Kiki who is cold" loading="lazy"></div>
-        </div>
-
-        <div class="actions"><a class="btn" href="adventure-park-guide/">Read the player's guide</a></div>
-      </article>
-
-      <!-- ===================== GAME 2 ===================== -->
-      <article class="game" id="wireframe-warfare">
-        <div class="game-head">
-          <div>
-            <h3>Wireframe Warfare</h3>
-            <p class="tag">A retro wireframe arena shooter</p>
-          </div>
-          <div class="actions">
-            <a class="btn" href="https://github.com/FrogMort-33/Downloads/releases/tag/Wireframe-Warfare-v261009">Download for Windows</a>
-          </div>
-        </div>
-        <p class="blurb">Shapes rain in, demons rise and the floor fills with hazards, and all you have is a handful of bullets and a hop. Survive wave after wave, learn what every enemy does, and find the allies that fight for you.</p>
-        <p class="note">Windows may warn you about an unknown publisher, because the app isn't code-signed. Choose "More info", then "Run anyway" if you trust the download.</p>
-
-        <div class="shots">
-          <div class="shot"><img src="images/wireframe-warfare-1.jpg" alt="Wireframe Warfare title screen with a hostile identification card for the Cone enemy" loading="lazy"></div>
-          <div class="shot"><img src="images/wireframe-warfare-2.jpg" alt="Fighting a giant yellow wireframe demon in the arena during Invasion Wave 1" loading="lazy"></div>
-          <div class="shot"><img src="images/wireframe-warfare-3.jpg" alt="A Blitzkrieg event on Invasion Wave 2, with a line of wireframe tanks rolling across the arena" loading="lazy"></div>
-        </div>
-        <div class="actions"><a class="btn" href="wireframe-warfare-guide/">Read the player's guide</a></div>
-      </article>
-
-      <!-- ===================== GAME 3 ===================== -->
-      <article class="game" id="red-car">
-        <div class="game-head">
-          <div>
-            <h3>Red Car</h3>
-            <p class="tag">Out now &middot; a taxi delivery world with a twist</p>
-          </div>
-          <div class="actions">
-            <a class="btn" href="https://github.com/FrogMort-33/Downloads/releases/tag/Red-Car-v261023b">Download Red Car</a>
-          </div>
-        </div>
-        <p class="blurb">A little red truck, a whole town to cross, and the clock always ticking. Pick up passengers and parcels, from Granny Snail to A Very Large Chicken to a cake you must not tilt, and drop them off before time runs out. Then the Gloop factions start feuding, someone asks you to fetch candles, chalk and a lot of cats, and something very big climbs out of a portal behind the Church. Eight chapters, from your first delivery to a rather unusual ending.</p>
-        <p class="note">The whole story is in, from Chapter I to THE END. Windows may warn you about an unknown publisher, because the app isn't code-signed. Choose "More info", then "Run anyway" if you trust the download.</p>
-
-        <div class="shots">
-          <div class="shot"><img src="images/red-car-alpha1-1.jpg" alt="Chapter I, All Quiet on the FrogVille Front: the day's eight jobs as picture cards, each showing who or what, and the building it goes from and to" loading="lazy"></div>
-          <div class="shot"><img src="images/red-car-alpha1-2.jpg" alt="The red truck pulling up at Gino's Pizza to collect a giant hot pizza, with the job card at the top of the screen" loading="lazy"></div>
-          <div class="shot"><img src="images/red-car-alpha1-3.jpg" alt="Taking A Very Large Chicken home from the Cinema: the job card at the top ticks off the pickup, and the drop-off is marked with a green flag" loading="lazy"></div>
-          <div class="shot"><img src="images/red-car-alpha1-4.jpg" alt="The Big Mean Green, a giant green lizard, bending down to chomp at the road right next to the little red truck" loading="lazy"></div>
-        </div>
-      </article>
-      <!-- ===================== BLOCKO ===================== -->
-      <article class="game" id="blocko">
-        <div class="game-head">
-          <div>
-            <h3>Blocko</h3>
-            <p class="tag">Early alpha &middot; Blocko and friends</p>
-          </div>
-          <div class="actions">
-            <a class="btn" href="https://github.com/FrogMort-33/Downloads/releases/download/Blocko-v261104/Blocko.exe">Download for Windows</a>
-          </div>
-        </div>
-        <p class="blurb">Walk, run and jump as Blocko through four seasonal gardens — summer flowers, spring blossoms, autumn leaves and a frosty winter — each with its own dog, friend, and creatures. Built from box primitives with a custom painter's algorithm, orbit camera, and Adventure Park's creature rendering.</p>
-        <p class="note">Early alpha: the gardens are explorable but there are no quests yet. Windows may warn you about an unknown publisher, because the app isn't code-signed. Choose "More info", then "Run anyway" if you trust the download.</p>
-
-        <div class="shots">
-          <div class="shot"><img src="images/garden_group.png" alt="Blocko and friends in a flower garden with dogs, kids and colourful flowers" loading="lazy"></div>
-          <div class="shot"><img src="images/blocko_friends.png" alt="Blocko standing with a child NPC and a dog among flowers" loading="lazy"></div>
-
-          <div class="shot"><img src="images/arena_wide.png" alt="Wide view of the full Blocko arena showing all characters, dogs and hundreds of flowers" loading="lazy"></div>
-          <div class="shot"><img src="images/blocko_scooby_gang.png" alt="The Mystery Room: Shaggy, Fred, Velma and Daphne with Scooby and Scrappy, mice scurrying about and bats overhead" loading="lazy"></div>
-          <div class="shot"><img src="images/blocko_addams_family.png" alt="The Addams Room: Gomez in his jacket and tie, Morticia, Wednesday with her white collar, striped Pugsley, Fester and Thing" loading="lazy"></div>
-          <div class="shot"><img src="images/blocko_star_trek.png" alt="The Bridge: Spock, Kirk, Uhura and Chapel wearing Starfleet badges, four red shirts behind them and tribbles all over the floor" loading="lazy"></div>
-          <div class="shot"><img src="images/blocko_donald_duck.png" alt="The Pond: Donald Duck with his red bow, and Huey, Dewey and Louie in their coloured caps, among ducks and lily pads" loading="lazy"></div>
-          <div class="shot"><img src="images/blocko_boneyard.png" alt="The Boneyard: every dog in the game lined up at its own size, from tiny Thing to the giant Eeyore and Dino" loading="lazy"></div>
-        </div>
-      </article>
-
-      <!-- ===================== TANKS & TURRETS ===================== -->
-      <article class="game" id="tanks-turrets">
-        <div class="game-head">
-          <div>
-            <h3>Tanks &amp; Turrets</h3>
-            <p class="tag">Work in progress &middot; a 3D wireframe shooter</p>
-          </div>
-          <div class="actions">
-            <a class="btn" href="https://github.com/FrogMort-33/Downloads/releases/download/Tanks-Turrets-v261117/Tanks%20and%20Turrets%20v261119.exe">Download for Windows</a>
-          </div>
-        </div>
-        <p class="blurb">A first- and third-person wireframe shooter built from scratch in Python. Fourteen hand-crafted levels — ice glaciers, lava furnaces, slime pits, a gold vault and more — each with tanks, turrets, drippers and gems to collect. Rope-hook enemies to reel in gems and lock on your shots. Slime slows you down, custard nearly stops you, and the floor is sometimes lava.</p>
-        <p class="note">Work in progress: more levels and features coming. Windows may warn you about an unknown publisher, because the app isn't code-signed. Choose "More info", then "Run anyway" if you trust the download.</p>
-      </article>
-
-      <!-- ===================== WORK IN PROGRESS: CRYPT CRAWLERS ===================== -->
-      <article class="game" id="crypt-crawlers">
-        <div class="game-head">
-          <div>
-            <h3>Crypt Crawlers</h3>
-            <p class="tag">Work in progress &middot; an isometric dungeon crawler</p>
-          </div>
-          <div class="actions">
-            <a class="btn quiet soon" href="#crypt-crawlers">Work in progress</a>
-          </div>
-        </div>
-        <p class="blurb">Explore a procedurally generated isometric dungeon filled with wizards, skeletons, demons and warriors. Fire bolt volleys, manage your energy, face off against skeleton groups with their leader — bigger, tougher and hungry for trouble — and survive each wave before the next spawns in. Built with a custom Python isometric engine, hand-crafted characters and a character editor for designing new ones.</p>
-
-        <div class="shots">
-          <div class="shot"><img src="images/crypt-crawlers-2.jpg" alt="Isometric view of a procedurally generated stone dungeon, filled with wizards, skeletons, demons and warriors wandering the corridors" loading="lazy"></div>
-          <div class="shot"><img src="images/crypt-crawlers-3.jpg" alt="The character cache screen showing 123 unique hand-crafted character sprites: wizards, skeletons with weapons, warriors, ghosts and more" loading="lazy"></div>
-          <div class="shot"><img src="images/crypt-crawlers-1.jpg" alt="The character editor tool, showing a gold wizard being designed with a shape list, palette swatches and colour sliders" loading="lazy"></div>
-        </div>
-      </article>
-
-      <!-- ===================== WORK IN PROGRESS: MECH MADNESS ===================== -->
-      <article class="game" id="mech-madness">
-        <div class="game-head">
-          <div>
-            <h3>MECH MADNESS</h3>
-            <p class="tag">Work in progress &middot; blocky mechs in an open world</p>
-          </div>
-          <div class="actions">
-            <a class="btn quiet soon" href="#mech-madness">Work in progress</a>
-          </div>
-        </div>
-
-        <div class="shots">
-          <figure class="titled">
-            <div class="shot"><img src="images/mech-madness-arctic-patrol.png" alt="A column of four white and blue Bulwark mechs marching out of the fog between grey city blocks" loading="lazy"></div>
-            <figcaption>Arctic Patrol</figcaption>
-          </figure>
-          <figure class="titled">
-            <div class="shot"><img src="images/mech-madness-cannon-burst.png" alt="A grey and gold Bulwark mech firing a stream of glowing cyan cubes from its arm cannon" loading="lazy"></div>
-            <figcaption>Cannon Burst</figcaption>
-          </figure>
-          <figure class="titled">
-            <div class="shot"><img src="images/mech-madness-full-roster.png" alt="All nine Bulwark mech variants lined up: grey and gold, rust and tan, white and blue, each with a cannon, missiles or a shield" loading="lazy"></div>
-            <figcaption>The Full Roster</figcaption>
-          </figure>
-        </div>
-      </article>
-
-      <!-- ===================== WORK IN PROGRESS: TANKS & TURRETS ===================== -->
-      <article class="game" id="tanks-and-turrets">
-        <div class="game-head">
-          <div>
-            <h3>Tanks &amp; Turrets</h3>
-            <p class="tag">Work in progress &middot; a solid-shaded 3D shooter</p>
-          </div>
-          <div class="actions">
-            <a class="btn" href="https://github.com/FrogMort-33/Downloads/releases/download/Tanks-and-Turrets-v261115/Tanks-and-Turrets.exe">Download work in progress</a>
-          </div>
-        </div>
-        <p class="blurb">Tanks that track you with their turrets, bunkers bolted to walls and ceilings, and spinning shapes that split in two when you hit them. Jump lava strips, slide on ice, take cover in stone ruins, and fire a rope that hooks onto shapes and reels in the gold gems. Built on the 3D engine from the Wireframe 3D course below, grown up into solid shaded shapes, a painter's algorithm and lighting.</p>
-        <p class="note">An early build: 14 levels to play, and more to come. Mouse to look, W A S D to move, SPACE to jump, left click to fire, hold right click for the rope. Windows may warn you about an unknown publisher, because the app isn't code-signed. Choose "More info", then "Run anyway" if you trust the download.</p>
-
-        <div class="shots">
-          <figure class="titled">
-            <div class="shot"><img src="images/tanks-turrets-tank-column.jpg" alt="Five green tanks of three sizes on a green grid, their turrets turned towards the camera, with a cube and a pyramid floating above" loading="lazy"></div>
-            <figcaption>Tank Column</figcaption>
-          </figure>
-          <figure class="titled">
-            <div class="shot"><img src="images/tanks-turrets-shape-swarm.jpg" alt="A swarm of shaded cubes, pyramids, diamonds and frames in ice blue and sunset colours, floating over a blue grid" loading="lazy"></div>
-            <figcaption>Shape Swarm</figcaption>
-          </figure>
-          <figure class="titled">
-            <div class="shot"><img src="images/tanks-turrets-firefight.jpg" alt="Three green tanks and four floating shapes all firing at once over a purple grid" loading="lazy"></div>
-            <figcaption>Firefight</figcaption>
-          </figure>
-          <figure class="titled">
-            <div class="shot"><img src="images/tanks-turrets-floor-is-lava.jpg" alt="The Floor Is Lava: bright orange lava strips, sunset coloured shapes, a small lava tank and gold gems in a red grid room" loading="lazy"></div>
-            <figcaption>The Floor Is Lava</figcaption>
-          </figure>
-          <figure class="titled">
-            <div class="shot"><img src="images/tanks-turrets-frozen.jpg" alt="Frozen: pale blue ice strips, ice blue shapes and a small ice tank in a blue grid room" loading="lazy"></div>
-            <figcaption>Frozen</figcaption>
-          </figure>
-          <figure class="titled">
-            <div class="shot"><img src="images/tanks-turrets-the-canyon.jpg" alt="The Canyon: grey-green stone ruins and a tall rock column, with sandbag nests and bunkers in the distance" loading="lazy"></div>
-            <figcaption>The Canyon</figcaption>
-          </figure>
-          <figure class="titled">
-            <div class="shot"><img src="images/tanks-turrets-skunk-works.jpg" alt="Skunk Works: a crowd of shapes and tanks beside three tall gold pillars on a green grid" loading="lazy"></div>
-            <figcaption>Skunk Works</figcaption>
-          </figure>
-        </div>
-      </article>
-
-      <!-- ===================== WORK IN PROGRESS: FROGWORLD ===================== -->
-      <article class="game" id="frogworld">
-        <div class="game-head">
-          <div>
-            <h3>FrogWorld</h3>
-            <p class="tag">Work in progress &middot; one open world shared by five of the games</p>
-          </div>
-          <div class="actions">
-            <a class="btn quiet soon" href="#frogworld">Work in progress</a>
-          </div>
-        </div>
-
-        <div class="shots">
-          <figure class="titled">
-            <div class="shot"><img src="images/frogworld-tank-meets-wolves.png" alt="The white tank parked on the grass while a pack of five blocky wolves walks up to say hello" loading="lazy"></div>
-            <figcaption>Hello, Wolf Pack</figcaption>
-          </figure>
-          <figure class="titled">
-            <div class="shot"><img src="images/frogworld-crew-meets-patrol.png" alt="The Blocko bridge crew in red, blue and gold shirts standing in a Mech City street, watching three white and blue arctic mechs march past" loading="lazy"></div>
-            <figcaption>The Crew Meets the Patrol</figcaption>
-          </figure>
-          <figure class="titled">
-            <div class="shot"><img src="images/frogworld-dogs-meet-demon.png" alt="Five dogs from Adventure Park walking across the glowing orange grid of the Wireframe Warfare arena towards a giant horned pink wireframe demon" loading="lazy"></div>
-            <figcaption>The Dogs Meet the Demon</figcaption>
-          </figure>
-          <figure class="titled">
-            <div class="shot"><img src="images/frogworld-monkeys-over-canyon.png" alt="The Monkey King and his monkeys on the edge of the Tank Canyons, watching three green tanks among the ruins" loading="lazy"></div>
-            <figcaption>The Monkey King's Lookout</figcaption>
-          </figure>
-        </div>
-      </article>
-
-
+      <div class="shelf-head"><h2>Play online now</h2><span class="count">2 games · nothing to install</span></div>
+      <p class="sub">These run on the FrogMort server. Open them on a TV, a laptop, an iPad or a phone.</p>
+      <div class="online">
+        <article class="big" id="pond-party">
+          <a class="shot main" href="games/pond-party.html"><img src="images/pond-party/menu-games.jpg" alt="Pond Party"></a>
+          <div class="thumbs"><a class="shot" href="games/pond-party.html"><img src="images/pond-party/lobby.jpg" alt="" loading="lazy"></a><a class="shot" href="games/pond-party.html"><img src="images/pond-party/mini-paint-3.jpg" alt="" loading="lazy"></a><a class="shot" href="games/pond-party.html"><img src="images/pond-party/adv-cove-3.jpg" alt="" loading="lazy"></a></div>
+          <h3>Pond Party</h3>
+          <div class="chips"><span class="chip new">New</span><span class="chip browser">Play in browser</span><span class="chip tv">TV + phones</span></div>
+          <p>Family party games. The TV shows the game, everyone's phone is the controller. Scan the QR code to join, pick an animal, and play.</p>
+          <div class="facts"><span>10 mini games</span><span>8 co-op adventures</span><span>35 animals</span><span>up to 16 players</span><span>bots fill gaps</span></div>
+          <div class="actions"><a class="btn" href="https://party.frogmort.com/">Start a party</a><a class="btn quiet" href="games/pond-party.html">See all the games</a></div>
+        </article>
+        <article class="big" id="animals">
+          <a class="shot main" href="games/animals.html"><img src="images/animals/treetops.jpg" alt="Animals"></a>
+          <div class="thumbs"><a class="shot" href="games/animals.html"><img src="images/animals/seesaw.jpg" alt="" loading="lazy"></a><a class="shot" href="games/animals.html"><img src="images/animals/dog-pile.jpg" alt="" loading="lazy"></a><a class="shot" href="games/animals.html"><img src="images/animals/flag-parade.jpg" alt="" loading="lazy"></a></div>
+          <h3>Animals</h3>
+          <div class="chips"><span class="chip live">Live 24/7</span><span class="chip browser">Play in browser</span></div>
+          <p>Watch the animal friends swim, swing, climb the treetops and get up to mischief, and tap one to give it a treat.</p>
+          <div class="facts"><span>always running</span><span>the same world for everyone</span><span>day, night, rain and snow</span><span>tap to give treats</span></div>
+          <div class="actions"><a class="btn" href="https://animals.frogmort.com/">Visit the animals</a><a class="btn quiet" href="games/animals.html">See the pictures</a></div>
+        </article>
+      </div>
     </div>
   </section>
 
-  <!-- ===================== TUTORIALS ===================== -->
-  <section id="tutorials">
+  <!-- ===================== SHELF 2: PC GAMES ===================== -->
+  <section class="shelf" id="pc">
     <div class="wrap">
-      <h2>Tutorials</h2>
-      <p class="sub">Free lessons you read in your browser. No download needed.</p>
+      <div class="shelf-head"><h2>PC games</h2><span class="count">5 games · free Windows downloads</span></div>
+      <p class="sub">Each game has its own page with the download, more pictures and the player's guide.</p>
+      <div class="tiles ">
+        <a class="tile" href="games/adventure-park.html" id="adventure-park">
+          <div class="shot"><img src="images/adventure-park-1.jpg" alt="" loading="lazy"></div>
+          <h4>Adventure Park </h4>
+          <div class="t">Lead the pack through a park full of animals</div>
+          <div class="more">See the game →</div>
+        </a>
+        <a class="tile" href="games/wireframe-warfare.html" id="wireframe-warfare">
+          <div class="shot"><img src="images/wireframe-warfare-1.jpg" alt="" loading="lazy"></div>
+          <h4>Wireframe Warfare </h4>
+          <div class="t">A retro wireframe arena shooter</div>
+          <div class="more">See the game →</div>
+        </a>
+        <a class="tile" href="games/red-car.html" id="red-car">
+          <div class="shot"><img src="images/red-car-alpha1-2.jpg" alt="" loading="lazy"></div>
+          <h4>Red Car </h4>
+          <div class="t">a taxi delivery world with a twist</div>
+          <div class="more">See the game →</div>
+        </a>
+        <a class="tile" href="games/blocko.html" id="blocko">
+          <div class="shot"><img src="images/blocko_friends.png" alt="" loading="lazy"></div>
+          <h4>Blocko <span class="chip wip">Alpha</span> </h4>
+          <div class="t">Blocko and friends</div>
+          <div class="more">See the game →</div>
+        </a>
+        <a class="tile" href="games/tanks-and-turrets.html" id="tanks-and-turrets">
+          <div class="shot"><img src="images/tanks-turrets-tank-column.jpg" alt="" loading="lazy"></div>
+          <h4>Tanks &amp; Turrets <span class="chip wip">Early build</span> </h4>
+          <div class="t">a solid-shaded 3D shooter</div>
+          <div class="more">See the game →</div>
+        </a>
+      </div>
+    </div>
+  </section>
 
-      <article class="game" id="wireframe-3d">
-        <div class="game-head">
-          <div>
-            <h3>Wireframe 3D</h3>
-            <p class="tag">Simplified introduction to the 3D engine principles used in my games</p>
-          </div>
-          <div class="actions">
-            <a class="btn" href="https://frogmort-33.github.io/Tutorial/">Start the course</a>
-          </div>
-        </div>
-        <p class="blurb">Basic principles and simplified maths calculations. Construct 3D shapes, map them into a 3D world, then project them to the screen for game play. All in friendly Python examples. Early lessons get a basic 3D shape up and running, spinning on 3 axes with depth, in about 100 lines of simple code using basic maths. The tutorial builds to a playable game and covers all the key aspects of basic 3D engines.</p>
-        <p class="note">To run the code you need Python 3 and pygame-ce (<code>pip install pygame-ce</code>). Every lesson's code can be downloaded from its page.</p>
+  <!-- ===================== SHELF 3: IN THE WORKSHOP ===================== -->
+  <section class="shelf" id="soon">
+    <div class="wrap">
+      <div class="shelf-head"><h2>In the workshop</h2><span class="count">3 games being built</span></div>
+      <p class="sub">Not ready to download yet. Peek at how they are coming along.</p>
+      <div class="tiles wip">
+        <a class="tile" href="games/frogworld.html" id="frogworld">
+          <div class="shot"><img src="images/frogworld/ash-castle.jpg" alt="" loading="lazy"></div>
+          <h4>FrogWorld </h4>
+          <div class="t">One open world shared by five of the games: AshWorld, Nature World and Wolf Halls.</div>
+          <div class="more">See the game →</div>
+        </a>
+        <a class="tile" href="games/mech-madness.html" id="mech-madness">
+          <div class="shot"><img src="images/mech-madness-full-roster.png" alt="" loading="lazy"></div>
+          <h4>Mech Madness </h4>
+          <div class="t">blocky mechs in an open world</div>
+          <div class="more">See the game →</div>
+        </a>
+        <a class="tile" href="games/crypt-crawlers.html" id="crypt-crawlers">
+          <div class="shot"><img src="images/crypt-crawlers-2.jpg" alt="" loading="lazy"></div>
+          <h4>Crypt Crawlers </h4>
+          <div class="t">an isometric dungeon crawler</div>
+          <div class="more">See the game →</div>
+        </a>
+      </div>
+    </div>
+  </section>
 
-        <div class="shots">
-          <div class="shot fit"><img src="images/tutorial-course-map.png" alt="The course map: eight lessons on a road from one line to a 3D cube, through spinning, solid faces, a camera and matrices, to a mini game" loading="lazy"></div>
-          <div class="shot fit"><img src="images/tutorial-corner5.png" alt="A wireframe cube with corner 5 at (1, 1, -1), the top-right-front corner, marked on x, y and z axes" loading="lazy"></div>
-          <div class="shot fit"><img src="images/tutorial-three-systems.png" alt="The same cube corner in three coordinate systems: shape, world and screen" loading="lazy"></div>
-          <div class="shot fit"><img src="images/tutorial-similar-triangles.png" alt="Two similar triangles, small orange and big green, showing where the divide-by-z projection formula comes from" loading="lazy"></div>
+  <!-- ===================== SHELF 4: LEARN ===================== -->
+  <section class="shelf" id="learn">
+    <div class="wrap">
+      <div class="shelf-head"><h2>Learn</h2><span class="count">free lessons in your browser</span></div>
+      <p class="sub">No download needed.</p>
+      <div class="learn">
+        <div class="shot fit"><img src="images/tutorial-course-map.png" alt="The course map: eight lessons on a road from one line to a 3D cube" loading="lazy"></div>
+        <div>
+          <h3>Wireframe 3D <span class="chip course">Course</span></h3>
+          <p class="tag" style="color:var(--lime);font-weight:600">Simplified introduction to the 3D engine principles used in my games</p>
+          <p>Basic principles and simplified maths. Construct 3D shapes, map them into a 3D world, then project them to the screen for game play, all in friendly Python. The early lessons get a 3D shape spinning in about 100 lines of simple code; the course builds up to a playable game.</p>
+          <p class="note">To run the code you need Python 3 and pygame-ce (<code>pip install pygame-ce</code>).</p>
+          <div class="actions"><a class="btn" href="https://frogmort-33.github.io/Tutorial/">Start the course</a></div>
         </div>
-      </article>
+      </div>
     </div>
   </section>
 
