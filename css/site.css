@@ -440,3 +440,6 @@ footer { padding: 2rem clamp(1.25rem, 5vw, 4rem); color: var(--muted); font-size
   .game-list .gl-head a { font-size: 0; height: 0; padding: 0; margin: .25rem .3rem; border-top: 2px solid var(--eye); }
   .game-list .gl-head:first-child a { display: none; }
 }
+/* short screens: the sectioned icon list is taller now, so let it scroll
+   inside its box instead of running off the bottom of the window */
+.game-list { max-height: calc(100vh - 5.6rem); overflow-y: auto; scrollbar-width: thin; }
