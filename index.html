@@ -20,6 +20,7 @@
      The classic FrogMort header (big frog, "Frog Mort"), then the games
      grouped on SHELVES by how you play them:
        1. Play online now   (server games, nothing to install)
+          + Starship flights (spacex.frogmort.com, not a game)
        2. PC games          (free Windows downloads)
        3. In the workshop   (work in progress)
        4. Learn             (the Wireframe 3D course)
@@ -31,6 +32,7 @@
     <a class="mark" href="index.html">FrogMort</a>
     <ul>
       <li><a href="#online">Play online</a></li>
+      <li><a class="space-link" href="#space">Starship</a></li>
       <li><a href="#pc">PC games</a></li>
       <li><a href="#soon">Coming soon</a></li>
       <li><a href="#learn">Tutorials</a></li>
@@ -46,6 +48,56 @@
     </div>
   </div>
 </header>
+
+<!-- ===================== LAUNCH-DAY STRIP (Starship) =====================
+     data-launch = planned launch time (from spacex.frogmort.com when this page was built). -->
+<div class="launch-strip" id="launch-strip" data-launch="2026-12-20T21:00:00+00:00" hidden>
+  <span class="rocket" aria-hidden="true">🚀</span>
+  <span class="what">Next Starship launch</span>
+  <span class="cd">Flight 16 · <span id="cd-clock">--:--:--</span></span>
+  <span class="when">B23·S43 · <span id="cd-day">today</span> <span id="cd-time"></span> UK</span>
+  <span class="last">Last flight 15: <span class="d good"></span><span class="d partial"></span><span class="d good"></span></span>
+  <a class="btn" href="https://spacex.frogmort.com/#flight16">Watch the plan →</a>
+</div>
+<script>
+/* ------------------------------------------------------------------
+   Launch-day strip: show it, and tick the countdown once a second.
+   launch = the planned launch moment (a Date, so the browser does the
+   time-zone maths for us).
+   ------------------------------------------------------------------ */
+(function () {
+  var strip  = document.getElementById('launch-strip');
+  var launch = new Date(strip.dataset.launch);
+  var UK = { timeZone: 'Europe/London' };
+  // "20/12/2026" style day strings in UK time, so we can ask "same day?"
+  function ukDay(d) { return d.toLocaleDateString('en-GB', UK); }
+  var SIX_HOURS = 6 * 60 * 60 * 1000;   // in milliseconds
+
+  // Planned time as "21:00", and "tonight" if it is 6 pm or later
+  var hhmm = launch.toLocaleTimeString('en-GB', { timeZone: 'Europe/London', hour: '2-digit', minute: '2-digit' });
+  document.getElementById('cd-time').textContent = hhmm;
+  document.getElementById('cd-day').textContent = (parseInt(hhmm, 10) >= 18) ? 'tonight' : 'today';
+
+  function two(n) { return (n < 10 ? '0' : '') + n; }
+  function tick() {
+    var now = new Date();
+    var left = launch - now;                       // milliseconds still to go
+    var launchDay = ukDay(now) === ukDay(launch);  // is today the launch day?
+    var showIt = (launchDay && left > -SIX_HOURS) || (left <= 0 && left > -SIX_HOURS);
+    strip.hidden = !showIt;
+    if (!showIt) return;
+    if (left > 0) {
+      var s = Math.floor(left / 1000);             // whole seconds left
+      document.getElementById('cd-clock').textContent =
+        two(Math.floor(s / 3600)) + ':' + two(Math.floor((s % 3600) / 60)) + ':' + two(s % 60);
+    } else {
+      document.getElementById('cd-clock').textContent = 'launch time!';
+    }
+  }
+  tick();
+  setInterval(tick, 1000);
+})();
+</script>
 
 <!-- Game icons down the right-hand side (big screens only), each opens that game's page -->
 <nav class="game-list" aria-label="Jump to a game">
@@ -87,6 +139,27 @@
           <div class="facts"><span>always running</span><span>the same world for everyone</span><span>day, night, rain and snow</span><span>tap to give treats</span></div>
           <div class="actions"><a class="btn" href="https://animals.frogmort.com/">Visit the animals</a><a class="btn quiet" href="games/animals.html">See the pictures</a></div>
         </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== SHELF: STARSHIP FLIGHTS =====================
+       Not a game: Lazerian's illustrated guide to every SpaceX Starship test
+       flight, at spacex.frogmort.com. The facts below were read from that
+       site when this page was built (see read_spacex in the generator). -->
+  <section class="shelf" id="space">
+    <div class="wrap">
+      <div class="shelf-head"><h2>Starship flights</h2><span class="count">18 flights · a page for each one</span></div>
+      <p class="sub">Every SpaceX Starship test flight, drawn and explained: what flew, what worked and what blew up.</p>
+      <div class="space-card">
+        <a class="shot" href="https://spacex.frogmort.com/#flight15"><img src="https://spacex.frogmort.com/flight15/flight15_catch.png?v=987292f8" alt="Flight 15" loading="lazy"></a>
+        <div>
+          <div class="chips"><span class="chip flown">Flown</span><span class="chip space">Space</span></div>
+          <h3>Flight 15: First SHIP caught by the tower, back from orbit</h3>
+          <div class="patches"><img src="https://spacex.frogmort.com/img/patches/starship-catch-milestone-mission-patch.png?v=eff49039" alt="Official SpaceX patch" loading="lazy"><img src="https://spacex.frogmort.com/img/patches/starship-2026-yearly-mission-patch.png?v=e98fdf28" alt="Official SpaceX patch" loading="lazy"></div>
+          <div class="next-up" data-launch="2026-12-20T21:00:00+00:00">Next up: <b>Flight 16</b> · B23·S43 · Sun 20 Dec, 21:00 UK</div>
+          <div class="actions"><a class="btn" href="https://spacex.frogmort.com/#flight15">See Flight 15</a><a class="btn quiet" href="https://spacex.frogmort.com/">All flights</a></div>
+        </div>
       </div>
     </div>
   </section>
