@@ -443,3 +443,12 @@ footer { padding: 2rem clamp(1.25rem, 5vw, 4rem); color: var(--muted); font-size
 /* short screens: the sectioned icon list is taller now, so let it scroll
    inside its box instead of running off the bottom of the window */
 .game-list { max-height: calc(100vh - 5.6rem); overflow-y: auto; scrollbar-width: thin; }
+
+/* ---------- Starship card: the row of "CAUGHT!" pictures (20 Dec) ----------
+   One picture per tower catch, side by side, under the Engines picture.
+   4 across on a computer, 2 across on a phone.                              */
+.catch-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: .5rem; }
+.catch-row a { display: block; border: 2px solid var(--line); border-radius: 10px; overflow: hidden; }
+.catch-row a:hover { border-color: var(--eye); }
+.catch-row img { display: block; width: 100%; height: auto; }
+@media (max-width: 640px) { .catch-row { grid-template-columns: repeat(2, 1fr); } }
