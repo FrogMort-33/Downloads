@@ -362,23 +362,39 @@ footer { padding: 2rem clamp(1.25rem, 5vw, 4rem); color: var(--muted); font-size
 .d.partial { background: #ffc400; }
 .d.bad     { background: #ff4b4b; }
 
-/* ---------- The Starship shelf card ---------- */
+/* ---------- The Starship shelf card ----------
+   Picture across the top (a shrunk screenshot of the Engines tab),
+   then a title row (words left, patches right) and a row with the
+   "Next up" box and the buttons. Everything wraps on a phone.      */
 .space-card {
-  display: grid; gap: 1.6rem; align-items: center;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  display: flex; flex-direction: column; gap: 1.2rem;
   background: linear-gradient(180deg, #0b1f0f, #07130a);
   border: 1px solid var(--line); border-radius: 20px; padding: 1.1rem;
 }
-.space-card .shot { display: block; aspect-ratio: auto; border: 3px solid var(--lime); border-radius: 14px; overflow: hidden; }  /* show the whole picture, not a 16:9 crop */
+.space-card .shot {
+  display: block; position: relative; aspect-ratio: auto;   /* whole picture, not a 16:9 crop */
+  border: 3px solid var(--eye); border-radius: 14px; overflow: hidden;
+}
 .space-card .shot img { display: block; width: 100%; height: auto; }
-.space-card h3 { font-size: clamp(1.6rem, 3.2vw, 2.2rem); margin: .4rem 0 .6rem; color: var(--belly); letter-spacing: -.02em; line-height: 1.2; }
-.space-card .patches { display: flex; flex-wrap: wrap; gap: .6rem; margin: .4rem 0 1rem; }
+/* the little "play" label in the picture's bottom-right corner */
+.space-card .play {
+  position: absolute; right: .7rem; bottom: .7rem;
+  background: var(--eye); color: #1a0a00; font-weight: 800; font-size: .95rem;
+  padding: .3rem .8rem; border-radius: 999px;
+}
+.space-card h3 { font-size: clamp(1.5rem, 3vw, 2.1rem); margin: .3rem 0 0; color: var(--belly); letter-spacing: -.02em; line-height: 1.2; }
+.space-card .title-row { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.6rem; }
+.space-card .title-row > div:first-child { flex: 1 1 22rem; }
+.space-card .patches { display: flex; gap: .6rem; }
 .space-card .patches img { height: 72px; width: auto; }
+.space-card .go-row { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1.6rem; margin-top: 1rem; }
 .next-up {
   background: #2a1a05; border: 2px solid var(--eye); border-radius: 12px;
-  padding: .6rem .9rem; margin: 0 0 1.2rem; font-weight: 700;
+  padding: .6rem .9rem; font-weight: 700;
 }
 .next-up b { color: var(--eye); font-size: 1.35rem; }
-.space-card .actions { display: flex; flex-wrap: wrap; gap: .8rem; }
+@media (max-width: 640px) {
+  .space-card .play { font-size: .62rem; padding: .12rem .45rem; right: .35rem; bottom: .35rem; }  /* smaller on phones */
+}
 .chip.flown { background: #3ddc5a; color: #062a0c; }
 .chip.space { background: #1d3f73; color: #dfe8ff; }
