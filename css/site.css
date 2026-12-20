@@ -398,3 +398,45 @@ footer { padding: 2rem clamp(1.25rem, 5vw, 4rem); color: var(--muted); font-size
 }
 .chip.flown { background: #3ddc5a; color: #062a0c; }
 .chip.space { background: #1d3f73; color: #dfe8ff; }
+
+/* ======================= PART 4: grouped by shelf (20 Dec) =======================
+   The hero's buttons and the right-hand icon list are both split into the
+   page's shelves: Play online, PC games, Starship, Workshop, Tutorials, About. */
+
+/* ---------- Hero: one labelled row of buttons per shelf ---------- */
+.hero-groups { display: grid; gap: .85rem; margin-top: .4rem; }
+.hg-title {
+  display: inline-block; margin-bottom: .35rem;
+  color: var(--eye); font-size: .75rem; font-weight: 800; letter-spacing: .07em;
+  text-transform: uppercase; text-decoration: none;
+}
+.hero-groups .actions { gap: .5rem; }
+/* small buttons with the game's icon in front */
+.pill {
+  display: inline-flex; align-items: center; gap: .45rem;
+  padding: .35rem .9rem .35rem .4rem; border-radius: 999px;
+  border: 2px solid var(--line); background: rgba(4,8,5,.6);
+  color: var(--ink); font-weight: 700; font-size: .9rem; text-decoration: none;
+}
+.pill:hover { border-color: var(--moss); }
+.pill.main { background: var(--eye); border-color: var(--eye); color: #1a0a00; padding-left: .9rem; }
+.pill img { width: 22px; height: 22px; border-radius: 5px; object-fit: cover; }
+/* the groups make the hero taller, so the title shrinks a little */
+.hero-copy h1 { font-size: clamp(3rem, 8vw, 6rem); }
+.hero p.lede { margin: .8rem 0 1rem; }
+
+/* ---------- Icon list: a small orange heading before each shelf ---------- */
+.game-list { top: 4.6rem; }
+.game-list ul { gap: .15rem; }
+.game-list img { width: 38px; height: 38px; object-fit: cover; }
+.game-list .gl-head a {
+  padding: .15rem .35rem 0; margin-top: .2rem; border-radius: 0;
+  border-top: 1px solid var(--line);
+  color: var(--eye); font-size: .68rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase;
+}
+.game-list .gl-head:first-child a { border-top: 0; margin-top: 0; }
+/* icons-only screens: the heading becomes a thin orange line */
+@media (max-width: 1599px) {
+  .game-list .gl-head a { font-size: 0; height: 0; padding: 0; margin: .25rem .3rem; border-top: 2px solid var(--eye); }
+  .game-list .gl-head:first-child a { display: none; }
+}

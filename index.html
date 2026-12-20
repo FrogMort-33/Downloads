@@ -20,10 +20,11 @@
      The classic FrogMort header (big frog, "Frog Mort"), then the games
      grouped on SHELVES by how you play them:
        1. Play online now   (server games, nothing to install)
-          + Starship flights (spacex.frogmort.com, not a game)
        2. PC games          (free Windows downloads)
-       3. In the workshop   (work in progress)
-       4. Learn             (the Wireframe 3D course)
+       3. Starship flights  (spacex.frogmort.com, not a game)
+       4. Workshop          (work in progress)
+       5. Learn             (Tutorials: the Wireframe 3D course)
+       6. About
      Every card opens that game's own page in the games/ folder.
      ===================================================================== -->
 
@@ -32,9 +33,9 @@
     <a class="mark" href="index.html">FrogMort</a>
     <ul>
       <li><a href="#online">Play online</a></li>
-      <li><a class="space-link" href="#space">Starship</a></li>
       <li><a href="#pc">PC games</a></li>
-      <li><a href="#soon">Coming soon</a></li>
+      <li><a class="space-link" href="#space">Starship</a></li>
+      <li><a href="#soon">Workshop</a></li>
       <li><a href="#learn">Tutorials</a></li>
       <li><a href="#about">About</a></li>
     </ul>
@@ -42,9 +43,13 @@
   <div class="hero-copy" id="top">
     <h1>Frog<span>Mort</span></h1>
     <p class="lede">Games made by Lazerian. Play two of them right now in your browser, or download the rest for Windows.</p>
-    <div class="actions">
-      <a class="btn" href="https://party.frogmort.com/">Start a Pond Party</a>
-      <a class="btn quiet" href="https://animals.frogmort.com/">Visit the animals</a>
+    <div class="hero-groups">
+      <div class="hg"><a class="hg-title" href="#online">Play online</a><div class="actions"><a class="btn" href="https://party.frogmort.com/">Start a Pond Party</a><a class="btn quiet" href="https://animals.frogmort.com/">Visit the animals</a></div></div>
+      <div class="hg"><a class="hg-title" href="#pc">PC games</a><div class="actions"><a class="pill" href="games/adventure-park.html"><img src="images/icon-adventure-park.png" alt="">Adventure Park</a><a class="pill" href="games/wireframe-warfare.html"><img src="images/icon-wireframe-warfare.png" alt="">Wireframe Warfare</a><a class="pill" href="games/red-car.html"><img src="images/icon-red-car.png" alt="">Red Car</a><a class="pill" href="games/blocko.html"><img src="images/icon-blocko.png" alt="">Blocko</a><a class="pill" href="games/tanks-and-turrets.html"><img src="images/icon-tanks-and-turrets.png" alt="">Tanks &amp; Turrets</a></div></div>
+      <div class="hg"><a class="hg-title" href="#space">Starship</a><div class="actions"><a class="pill main" href="https://spacex.frogmort.com/#flight15-engines">Watch Flight 15’s engines</a><a class="pill" href="https://spacex.frogmort.com/">All flights</a></div></div>
+      <div class="hg"><a class="hg-title" href="#soon">Workshop</a><div class="actions"><a class="pill" href="games/frogworld.html"><img src="images/icon-frogworld.png" alt="">FrogWorld</a><a class="pill" href="games/mech-madness.html"><img src="images/icon-mech-madness.png" alt="">Mech Madness</a><a class="pill" href="games/crypt-crawlers.html"><img src="images/crypt-crawlers-1.jpg" alt="">Crypt Crawlers</a></div></div>
+      <div class="hg"><a class="hg-title" href="#learn">Tutorials</a><div class="actions"><a class="pill" href="https://frogmort-33.github.io/Tutorial/">Start the Wireframe 3D course</a></div></div>
+      <div class="hg"><a class="hg-title" href="#about">About</a><div class="actions"><a class="pill" href="#about"><img src="images/frog-small.jpg" alt="">About FrogMort</a></div></div>
     </div>
   </div>
 </header>
@@ -99,18 +104,28 @@
 })();
 </script>
 
-<!-- Game icons down the right-hand side (big screens only), each opens that game's page -->
+<!-- Icon list down the right-hand side (big screens only), split into the same shelves as the page -->
 <nav class="game-list" aria-label="Jump to a game">
   <ul>
+    <li class="gl-head"><a href="#online">Play online</a></li>
     <li><a href="games/pond-party.html" title="Pond Party"><img src="images/icon-pond-party.png" alt=""><span class="name">Pond Party</span></a></li>
     <li><a href="games/animals.html" title="Animals"><img src="images/icon-animals.png" alt=""><span class="name">Animals</span></a></li>
+    <li class="gl-head"><a href="#pc">PC games</a></li>
     <li><a href="games/adventure-park.html" title="Adventure Park"><img src="images/icon-adventure-park.png" alt=""><span class="name">Adventure Park</span></a></li>
     <li><a href="games/wireframe-warfare.html" title="Wireframe Warfare"><img src="images/icon-wireframe-warfare.png" alt=""><span class="name">Wireframe Warfare</span></a></li>
     <li><a href="games/red-car.html" title="Red Car"><img src="images/icon-red-car.png" alt=""><span class="name">Red Car</span></a></li>
     <li><a href="games/blocko.html" title="Blocko"><img src="images/icon-blocko.png" alt=""><span class="name">Blocko</span></a></li>
     <li><a href="games/tanks-and-turrets.html" title="Tanks &amp; Turrets"><img src="images/icon-tanks-and-turrets.png" alt=""><span class="name">Tanks &amp; Turrets</span></a></li>
+    <li class="gl-head"><a href="#space">Starship</a></li>
+    <li><a href="https://spacex.frogmort.com/#flight15-engines" title="Starship flights"><img src="https://spacex.frogmort.com/img/patches/starship-catch-milestone-mission-patch.png?v=eff49039" alt=""><span class="name">Starship flights</span></a></li>
+    <li class="gl-head"><a href="#soon">Workshop</a></li>
     <li><a href="games/frogworld.html" title="FrogWorld"><img src="images/icon-frogworld.png" alt=""><span class="name">FrogWorld</span></a></li>
     <li><a href="games/mech-madness.html" title="Mech Madness"><img src="images/icon-mech-madness.png" alt=""><span class="name">Mech Madness</span></a></li>
+    <li><a href="games/crypt-crawlers.html" title="Crypt Crawlers"><img src="images/crypt-crawlers-1.jpg" alt=""><span class="name">Crypt Crawlers</span></a></li>
+    <li class="gl-head"><a href="#learn">Tutorials</a></li>
+    <li><a href="https://frogmort-33.github.io/Tutorial/" title="Wireframe 3D"><img src="images/tutorial-corner5.png" alt=""><span class="name">Wireframe 3D</span></a></li>
+    <li class="gl-head"><a href="#about">About</a></li>
+    <li><a href="#about" title="About FrogMort"><img src="images/frog-small.jpg" alt=""><span class="name">About FrogMort</span></a></li>
   </ul>
 </nav>
 
@@ -139,32 +154,6 @@
           <div class="facts"><span>always running</span><span>the same world for everyone</span><span>day, night, rain and snow</span><span>tap to give treats</span></div>
           <div class="actions"><a class="btn" href="https://animals.frogmort.com/">Visit the animals</a><a class="btn quiet" href="games/animals.html">See the pictures</a></div>
         </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===================== SHELF: STARSHIP FLIGHTS =====================
-       Not a game: Lazerian's illustrated guide to every SpaceX Starship test
-       flight, at spacex.frogmort.com. The facts below were read from that
-       site when this page was built (see read_spacex in the generator).
-       Layout: the picture across the top, then the words, patches and buttons. -->
-  <section class="shelf" id="space">
-    <div class="wrap">
-      <div class="shelf-head"><h2>Starship flights</h2><span class="count">18 flights · a page for each one</span></div>
-      <p class="sub">Every SpaceX Starship test flight, drawn and explained: what flew, what worked and what blew up.</p>
-      <div class="space-card">
-        <a class="shot" href="https://spacex.frogmort.com/#flight15-engines"><img src="images/spacex-engines.jpg" alt="Flight 15 on the Engines tab: booster and ship engines lit, and the height chart" loading="lazy"><span class="play">▶ Watch the engines</span></a>
-        <div class="space-words">
-          <div class="title-row">
-            <div><div class="chips"><span class="chip flown">Flown</span><span class="chip space">Space</span></div>
-            <h3>Flight 15: First SHIP caught by the tower, back from orbit</h3></div>
-            <div class="patches"><img src="https://spacex.frogmort.com/img/patches/starship-catch-milestone-mission-patch.png?v=eff49039" alt="Official SpaceX patch" loading="lazy"><img src="https://spacex.frogmort.com/img/patches/starship-2026-yearly-mission-patch.png?v=e98fdf28" alt="Official SpaceX patch" loading="lazy"></div>
-          </div>
-          <div class="go-row">
-            <div class="next-up" data-launch="2026-12-20T21:00:00+00:00">Next up: <b>Flight 16</b> · B23·S43 · Sun 20 Dec, 21:00 UK</div>
-            <div class="actions"><a class="btn" href="https://spacex.frogmort.com/#flight15-engines">Watch Flight 15’s engines</a><a class="btn quiet" href="https://spacex.frogmort.com/">All flights</a></div>
-          </div>
-        </div>
       </div>
     </div>
   </section>
@@ -209,10 +198,36 @@
     </div>
   </section>
 
-  <!-- ===================== SHELF 3: IN THE WORKSHOP ===================== -->
+  <!-- ===================== SHELF 3: STARSHIP FLIGHTS====================
+       Not a game: Lazerian's illustrated guide to every SpaceX Starship test
+       flight, at spacex.frogmort.com. The facts below were read from that
+       site when this page was built (see read_spacex in the generator).
+       Layout: the picture across the top, then the words, patches and buttons. -->
+  <section class="shelf" id="space">
+    <div class="wrap">
+      <div class="shelf-head"><h2>Starship flights</h2><span class="count">18 flights · a page for each one</span></div>
+      <p class="sub">Every SpaceX Starship test flight, drawn and explained: what flew, what worked and what blew up.</p>
+      <div class="space-card">
+        <a class="shot" href="https://spacex.frogmort.com/#flight15-engines"><img src="images/spacex-engines.jpg" alt="Flight 15 on the Engines tab: booster and ship engines lit, and the height chart" loading="lazy"><span class="play">▶ Watch the engines</span></a>
+        <div class="space-words">
+          <div class="title-row">
+            <div><div class="chips"><span class="chip flown">Flown</span><span class="chip space">Space</span></div>
+            <h3>Flight 15: First SHIP caught by the tower, back from orbit</h3></div>
+            <div class="patches"><img src="https://spacex.frogmort.com/img/patches/starship-catch-milestone-mission-patch.png?v=eff49039" alt="Official SpaceX patch" loading="lazy"><img src="https://spacex.frogmort.com/img/patches/starship-2026-yearly-mission-patch.png?v=e98fdf28" alt="Official SpaceX patch" loading="lazy"></div>
+          </div>
+          <div class="go-row">
+            <div class="next-up" data-launch="2026-12-20T21:00:00+00:00">Next up: <b>Flight 16</b> · B23·S43 · Sun 20 Dec, 21:00 UK</div>
+            <div class="actions"><a class="btn" href="https://spacex.frogmort.com/#flight15-engines">Watch Flight 15’s engines</a><a class="btn quiet" href="https://spacex.frogmort.com/">All flights</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== SHELF 4: WORKSHOP ===================== -->
   <section class="shelf" id="soon">
     <div class="wrap">
-      <div class="shelf-head"><h2>In the workshop</h2><span class="count">3 games being built</span></div>
+      <div class="shelf-head"><h2>Workshop</h2><span class="count">3 games being built</span></div>
       <p class="sub">Not ready to download yet. Peek at how they are coming along.</p>
       <div class="tiles wip">
         <a class="tile" href="games/frogworld.html" id="frogworld">
@@ -237,7 +252,7 @@
     </div>
   </section>
 
-  <!-- ===================== SHELF 4: LEARN ===================== -->
+  <!-- ===================== SHELF 5: LEARN (Tutorials) ===================== -->
   <section class="shelf" id="learn">
     <div class="wrap">
       <div class="shelf-head"><h2>Learn</h2><span class="count">free lessons in your browser</span></div>
