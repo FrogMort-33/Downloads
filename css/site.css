@@ -471,3 +471,11 @@ footer { padding: 2rem clamp(1.25rem, 5vw, 4rem); color: var(--muted); font-size
   .online .big:last-child:nth-child(odd) > .thumbs { grid-column: 1; grid-row: 6; }     /* small pictures: under it */
   .online .big:last-child:nth-child(odd) > .actions { grid-row: 5 / 7; margin-top: 0; align-self: start; }
 }
+
+/* ---------- Top of the home page: all three Play online buttons on one line ----------
+   At full size the 3rd button ("Open the meadow") dropped to a 2nd line.
+   A little less space inside each button lets all three fit side by side.
+   Phones (720px and under) keep the bigger buttons, stacked as before.   */
+@media (min-width: 721px) {
+  .hero-groups .btn { padding: .75rem 1.15rem; font-size: .95rem; }
+}
