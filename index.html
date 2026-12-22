@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
 <!-- One shared stylesheet for every page (see css/site.css for what each part does) -->
-<link rel="stylesheet" href="css/site.css?v=50bc44b8">
+<link rel="stylesheet" href="css/site.css?v=590e2561">
 </head>
 <body>
 <!-- =====================================================================
@@ -55,7 +55,10 @@
 </header>
 
 <!-- ===================== LAUNCH-DAY STRIP (Starship) =====================
-     data-launch = planned launch time (from spacex.frogmort.com when this page was built). -->
+     data-launch = planned launch time (from spacex.frogmort.com when this page was built).
+     The strip hides itself 6 hours after that time, so it is hidden now that Flight 16 has flown.
+     TO USE IT AGAIN: when Flight 17 has a launch time, change data-launch, the flight number,
+     the booster and ship names, the "Last flight" dots and the link below. -->
 <div class="launch-strip" id="launch-strip" data-launch="2026-12-20T21:00:00+00:00" hidden>
   <span class="rocket" aria-hidden="true">🚀</span>
   <span class="what">Next Starship launch</span>
@@ -209,7 +212,7 @@
       <p class="sub">Every SpaceX Starship test flight, drawn and explained: what flew, what worked and what blew up.</p>
       <div class="space-card">
         <a class="shot" href="https://spacex.frogmort.com/#flight15-engines"><img src="images/spacex-engines.jpg" alt="Flight 15 on the Engines tab: booster and ship engines lit, and the height chart" loading="lazy"><span class="play">▶ Watch the engines</span></a>
-        <div class="catch-row"><a href="https://spacex.frogmort.com/#flight5"><img src="https://spacex.frogmort.com/flight5/flight5_catch.png?v=b99e9709" alt="CAUGHT! Flight 5" loading="lazy" width="490" height="580"></a><a href="https://spacex.frogmort.com/#flight7"><img src="https://spacex.frogmort.com/flight7/flight7_catch.png?v=04a0bf65" alt="CAUGHT! Flight 7" loading="lazy" width="490" height="580"></a><a href="https://spacex.frogmort.com/#flight8"><img src="https://spacex.frogmort.com/flight8/flight8_catch.png?v=b2b7b390" alt="CAUGHT! Flight 8" loading="lazy" width="490" height="580"></a><a href="https://spacex.frogmort.com/#flight15"><img src="https://spacex.frogmort.com/flight15/flight15_catch.png?v=e093aa0a" alt="CAUGHT! Flight 15" loading="lazy" width="490" height="580"></a></div>
+        <div class="catch-row"><a href="https://spacex.frogmort.com/#flight5"><img src="https://spacex.frogmort.com/flight5/flight5_catch.png?v=b99e9709" alt="CAUGHT! Flight 5" loading="lazy" width="490" height="580"></a><a href="https://spacex.frogmort.com/#flight7"><img src="https://spacex.frogmort.com/flight7/flight7_catch.png?v=04a0bf65" alt="CAUGHT! Flight 7" loading="lazy" width="490" height="580"></a><a href="https://spacex.frogmort.com/#flight8"><img src="https://spacex.frogmort.com/flight8/flight8_catch.png?v=b2b7b390" alt="CAUGHT! Flight 8" loading="lazy" width="490" height="580"></a><a href="https://spacex.frogmort.com/#flight15"><img src="https://spacex.frogmort.com/flight15/flight15_catch.png?v=e093aa0a" alt="CAUGHT! Flight 15" loading="lazy" width="490" height="580"></a><a href="https://spacex.frogmort.com/#flight16"><img src="https://spacex.frogmort.com/flight16/flight16_booster_catch.png?v=09218167" alt="CAUGHT! Flight 16, the booster" loading="lazy" width="490" height="580"></a></div>
         <div class="space-words">
           <div class="title-row">
             <div><div class="chips"><span class="chip flown">Flown</span><span class="chip space">Space</span></div>
@@ -217,8 +220,10 @@
             <div class="patches"><img src="https://spacex.frogmort.com/img/patches/starship-catch-milestone-mission-patch.png?v=eff49039" alt="Official SpaceX patch" loading="lazy"><img src="https://spacex.frogmort.com/img/patches/starship-2026-yearly-mission-patch.png?v=e98fdf28" alt="Official SpaceX patch" loading="lazy"></div>
           </div>
           <div class="go-row">
-            <div class="next-up" data-launch="2026-12-20T21:00:00+00:00">Next up: <b>Flight 16</b> · B23·S43 · Sun 20 Dec, 21:00 UK</div>
-            <div class="actions"><a class="btn" href="https://spacex.frogmort.com/#flight15-engines">Watch Flight 15’s engines</a><a class="btn quiet" href="https://spacex.frogmort.com/">All flights</a></div>
+            <!-- Newest flight. Only facts that are finished go here, so the words stay true:
+                 the button below opens the flight's own page, which has the latest news. -->
+            <div class="next-up">Latest: <b>Flight 16</b> · launched Mon 21 Dec · booster caught by the tower</div>
+            <div class="actions"><a class="btn" href="https://spacex.frogmort.com/#flight16">See Flight 16</a><a class="btn quiet" href="https://spacex.frogmort.com/#flight15-engines">Watch Flight 15’s engines</a><a class="btn quiet" href="https://spacex.frogmort.com/">All flights</a></div>
           </div>
         </div>
       </div>
@@ -229,7 +234,7 @@
   <section class="shelf" id="soon">
     <div class="wrap">
       <div class="shelf-head"><h2>Workshop</h2><span class="count">3 games being built</span></div>
-      <p class="sub">Not ready to download yet. Peek at how they are coming along.</p>
+      <p class="sub">Still being built. FrogWorld has an early build you can download; the other two are not ready yet.</p>
       <div class="tiles wip">
         <a class="tile" href="games/frogworld.html" id="frogworld">
           <div class="shot"><img src="images/frogworld/ash-castle.jpg" alt="" loading="lazy"></div>

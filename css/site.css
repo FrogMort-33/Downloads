@@ -447,8 +447,9 @@ footer { padding: 2rem clamp(1.25rem, 5vw, 4rem); color: var(--muted); font-size
 /* ---------- Starship card: the row of "CAUGHT!" pictures (20 Dec) ----------
    One picture per tower catch, side by side, under the Engines picture.
    4 across on a computer, 2 across on a phone.                              */
-.catch-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: .5rem; }
+/* 5 pictures in one row. When a new catch is added, change the 5 to match. */
+.catch-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: .5rem; }
 .catch-row a { display: block; border: 2px solid var(--line); border-radius: 10px; overflow: hidden; }
 .catch-row a:hover { border-color: var(--eye); }
 .catch-row img { display: block; width: 100%; height: auto; }
-@media (max-width: 640px) { .catch-row { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 640px) { .catch-row { grid-template-columns: repeat(3, 1fr); } }  /* phones: a row of 3, then a row of 2 */
