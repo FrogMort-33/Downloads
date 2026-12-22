@@ -453,3 +453,21 @@ footer { padding: 2rem clamp(1.25rem, 5vw, 4rem); color: var(--muted); font-size
 .catch-row a:hover { border-color: var(--eye); }
 .catch-row img { display: block; width: 100%; height: auto; }
 @media (max-width: 640px) { .catch-row { grid-template-columns: repeat(3, 1fr); } }  /* phones: a row of 3, then a row of 2 */
+
+/* ======================= PART 5: a third online game (22 Dec) =======================
+   The Play online shelf is 2 cards wide on a laptop, so a 3rd card would sit alone
+   with a gap beside it. When the LAST card is an odd one (3rd, 5th ...) it stretches
+   right across, with its pictures on the left and its words on the right.
+   On phones nothing changes: every card is stacked as before.                       */
+@media (min-width: 960px) {
+  .online .big:last-child:nth-child(odd) {
+    grid-column: 1 / -1;                                    /* from the first column to the last */
+    display: grid; column-gap: 1.6rem;
+    grid-template-columns: 1.2fr 1fr;                       /* pictures | words */
+    grid-template-rows: auto auto auto auto 1fr auto;       /* name, labels, words, facts, buttons (takes the spare height), small pictures */
+  }
+  .online .big:last-child:nth-child(odd) > * { grid-column: 2; }                        /* words: right-hand side */
+  .online .big:last-child:nth-child(odd) > .main { grid-column: 1; grid-row: 1 / 6; }   /* big picture: left, beside all the words */
+  .online .big:last-child:nth-child(odd) > .thumbs { grid-column: 1; grid-row: 6; }     /* small pictures: under it */
+  .online .big:last-child:nth-child(odd) > .actions { grid-row: 5 / 7; margin-top: 0; align-self: start; }
+}
